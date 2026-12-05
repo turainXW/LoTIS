@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lotis-research"
+version = "0.1.0"
+description = "Tool-selection uncertainty and base-to-strong transition analysis"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26,<3", "pandas>=2.2,<4"]
+
+[project.optional-dependencies]
+inference = ["torch>=2.4", "transformers>=4.45", "accelerate>=1.0", "safetensors>=0.4"]
+datasets = ["pyarrow>=15", "transformers>=4.45"]
+
+[tool.setuptools.packages.find]
+include = ["lotis*"]

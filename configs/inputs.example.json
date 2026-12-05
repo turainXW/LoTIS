@@ -1,0 +1,49 @@
+{
+  "sources": [
+    {
+      "source": "MetaTool",
+      "expected_count": 3790,
+      "samples": "../data/processed/metatool.jsonl",
+      "bases": {
+        "Qwen2.5-3B": "../outputs/metatool/qwen3b.jsonl",
+        "Qwen2.5-7B": "../outputs/metatool/qwen7b.jsonl",
+        "Llama-3.1-8B": "../outputs/metatool/llama8b.jsonl"
+      },
+      "strongs": {
+        "DeepSeek-V4-Flash": "../outputs/metatool/deepseek.jsonl",
+        "Qwen3.5-35B-A3B": "../outputs/metatool/qwen35b.jsonl"
+      },
+      "glm_air": "../outputs/metatool/glm_air.jsonl"
+    },
+    {
+      "source": "StableToolBench APISelect",
+      "expected_count": 3264,
+      "samples": "../data/processed/stabletoolbench.jsonl",
+      "bases": {
+        "Qwen2.5-3B": "../outputs/stabletoolbench/qwen3b.jsonl",
+        "Qwen2.5-7B": "../outputs/stabletoolbench/qwen7b.jsonl",
+        "Llama-3.1-8B": "../outputs/stabletoolbench/llama8b.jsonl"
+      },
+      "strongs": {
+        "DeepSeek-V4-Flash": "../outputs/stabletoolbench/deepseek.jsonl",
+        "Qwen3.5-35B-A3B": "../outputs/stabletoolbench/qwen35b.jsonl"
+      },
+      "glm_air": "../outputs/stabletoolbench/glm_air.jsonl"
+    },
+    {
+      "source": "BFCL Clean-Prefix",
+      "expected_count": 1153,
+      "samples": "../data/processed/bfcl.jsonl",
+      "bases": {
+        "Qwen2.5-3B": "../outputs/bfcl/qwen3b.jsonl",
+        "Qwen2.5-7B": "../outputs/bfcl/qwen7b.jsonl",
+        "Llama-3.1-8B": "../outputs/bfcl/llama8b.jsonl"
+      },
+      "strongs": {
+        "DeepSeek-V4-Flash": "../outputs/bfcl/deepseek.jsonl",
+        "Qwen3.5-35B-A3B": "../outputs/bfcl/qwen35b.jsonl"
+      },
+      "glm_air": "../outputs/bfcl/glm_air.jsonl"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+artifact_version: lotis-v11-core-code
+
+models:
+  qwen2_5_3b:
+    repository: Qwen/Qwen2.5-3B-Instruct
+    provider: Hugging Face
+    revision: aa8e72537993ba99e69dfaafa59ed015b17504d1
+    safetensors_index_sha256: bc8aaa0c87d4335177e01c765f1de0db81661c67c1a72fbfb0d521b09f5ddc56
+  qwen2_5_7b:
+    repository: Qwen/Qwen2.5-7B-Instruct
+    provider: ModelScope
+    weight_revision: 077a6aff06a7d75066ecc3abe12ce0d673873603
+    safetensors_index_sha256: 624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028
+  llama3_1_8b:
+    repository: LLM-Research/Meta-Llama-3.1-8B-Instruct
+    provider: ModelScope
+    weight_revision: 043efdca396f2b6f4b5714d76d70df7840856ed7
+    safetensors_index_sha256: 146776fce3f6db1103aa6f249e65ee5544c5923ce6f971b092eee79aa6e5d37b
+
+data:
+  sources:
+    - name: MetaTool
+      split_unit: sample_id
+      preprocessing_seed: 42
+    - name: StableToolBench APISelect
+      split_unit: sample_id
+      examples: 3264
+      candidate_count: 16
+      max_near_confusers: 2
+      max_candidate_name_tokens_exclusive: 15
+      construction_seed: stabletoolbench-controlled-neg-v1
+    - name: BFCL Clean-Prefix
+      split_unit: trajectory_id
+      preprocessing_seed: 42
+      final_trajectory_order_seed: 20260529
+
+base_scoring:
+  dtype: bfloat16
+  quantized: false
+  candidate_scoring: teacher_forced_sequence
+  score_aggregation: mean
+  candidate_normalization: softmax
+  max_context_tokens: 4096
+  sampling: false
+
+strong_decoding:
+  deepseek_api_model: deepseek-chat
+  deepseek_served_deployment: DeepSeek-V4-Flash
+  qwen_api_model: qwen3.5-35b-a3b
+  glm_router_api_model: glm-4.5-air
+  temperature: 0
+  thinking: false
+  response_format: json_candidate_id
+  max_completion_tokens: 96
+  invalid_output_fallback: retain_base_action
+
+lotis:
+  features:
+    - candidate_entropy
+    - top1_uncertainty
+    - margin_ambiguity
+    - vocabulary_entropy
+  feature_transform: fit_split_percentile_rank
+  composite: equal_mean
+  feature_weight: 0.25
+  nonfinite_value: 0
+  out_of_range_behavior: clip
+  tie_behavior: rightmost_rank
+
+split_protocol:
+  fit_fraction: 0.40
+  calibration_fraction: 0.20
+  test_fraction: 0.40
+  split_method: deterministic_md5_hash
+  split_salts:
+    - closure-split-01
+    - closure-split-02
+    - closure-split-03
+    - closure-split-04
+    - closure-split-05
+    - closure-split-06
+    - closure-split-07
+    - closure-split-08
+    - closure-split-09
+    - closure-split-10
+
+operating_points:
+  strong_token_budget_fractions: [0.20, 0.30, 0.40, 0.50]
+  representative_budget_fraction: 0.30
+  threshold_selection: calibration_only
+
+learned_gate:
+  model: closed_form_ridge_linear
+  features: lotis_percentile_rank_vector
+  target: strong_correct_minus_base_correct
+  ridge_alpha: 1.0
+  regularize_intercept: false
+
+baselines:
+  random:
+    ranking: deterministic_md5_hash
+    key_fields: [split_salt, experiment_key, sample_id]
+    salt_prefix: random-target-retention
+  abc3:
+    tie_breaker: deterministic_sample_id_hash
+  glm_air:
+    score_range: [0, 100]
+    calls_per_example: 1
+    budget_tie_break_salt: glm-token-budget-curve
+
+diagnostics:
+  equal_count_bins: 5
+  low_high_tail_fraction: 0.20
+
